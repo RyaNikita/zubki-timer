@@ -13,10 +13,10 @@
 <style>
 :root{--ink:#1c1a24;--cream:#fbf1dc;--acc:#7fc1ea;--acc2:#5aa6dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#1b1a22;overflow:hidden;font-family:Nunito,sans-serif;color:var(--cream);overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;min-height:100lvh;background:#1b1a22;overflow:hidden;font-family:Nunito,sans-serif;color:var(--cream);overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img{-webkit-user-drag:none}
 #keep{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
-.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center}
+.screen{position:fixed;left:0;right:0;top:0;height:100lvh;display:none;flex-direction:column;align-items:center}
 .screen.on{display:flex}
 .bg{position:absolute;inset:0;background-size:cover;background-position:center bottom}
 .ttl{font-family:Unbounded,sans-serif;font-weight:900;text-align:center;line-height:1.12;position:relative;text-shadow:4.0px 0.0px 0 var(--ink),3.7px 1.5px 0 var(--ink),2.8px 2.8px 0 var(--ink),1.5px 3.7px 0 var(--ink),0.0px 4.0px 0 var(--ink),-1.5px 3.7px 0 var(--ink),-2.8px 2.8px 0 var(--ink),-3.7px 1.5px 0 var(--ink),-4.0px 0.0px 0 var(--ink),-3.7px -1.5px 0 var(--ink),-2.8px -2.8px 0 var(--ink),-1.5px -3.7px 0 var(--ink),-0.0px -4.0px 0 var(--ink),1.5px -3.7px 0 var(--ink),2.8px -2.8px 0 var(--ink),3.7px -1.5px 0 var(--ink),0 7px 0 var(--ink)}
@@ -29,11 +29,11 @@ img{-webkit-user-drag:none}
 .card img{position:relative;height:78%;animation:bob 2.2s ease-in-out infinite}
 .nm{position:relative;font-family:Unbounded,sans-serif;font-weight:900;font-size:28px;color:var(--ink);background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:6px 16px}
 /* brushing */
-#top{position:relative;margin-top:max(30px,env(safe-area-inset-top));display:flex;align-items:center;gap:26px;height:132px}
+#top{position:relative;margin-top:calc(env(safe-area-inset-top) + 22px);display:flex;align-items:center;gap:26px;height:132px}
 #heroBox{width:112px;height:124px;display:flex;align-items:flex-end;justify-content:center}
 #hero{height:118px;animation:wig 1.2s ease-in-out infinite;transform-origin:50% 90%}
 #hero.jump{animation:jump .65s ease}
-#mouthBox{position:relative;width:min(84vw,340px,calc((100dvh - 290px) * .708));margin-top:4px}
+#mouthBox{position:relative;width:min(84vw,340px,calc((100lvh - 330px - env(safe-area-inset-top)) * .708));margin-top:4px}
 #mouthBox img.m{width:100%;display:block}
 .layer{position:absolute;pointer-events:none}
 .dirty{transition:opacity 1.2s}
@@ -44,12 +44,16 @@ img{-webkit-user-drag:none}
 @keyframes foam{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.2) translateY(-26px);opacity:0}}
 .spark{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;animation:tw 1.4s ease-in-out infinite;pointer-events:none}
 @keyframes tw{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1) rotate(20deg);opacity:1}}
-#dots{position:relative;display:flex;gap:10px;margin-top:14px}
+#dots{position:relative;display:flex;gap:10px;margin-top:16px;padding:8px 14px;border-radius:20px;background:rgba(27,26,34,.75)}
+#go{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);margin:0;animation:pulse 1.4s ease-in-out infinite;z-index:5}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
+#brushing.ready #brush,#brushing.ready #dots{visibility:hidden}
+#brushing:not(.ready) #go{display:none}
 #dots i{width:14px;height:14px;border-radius:7px;border:3px solid var(--cream);transition:all .3s}
 #dots i.on{width:34px;background:var(--acc)}
 #dots i.done{background:var(--cream)}
 /* finish */
-#finish .ttl{font-size:32px;margin-top:max(70px,env(safe-area-inset-top));animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+#finish .ttl{font-size:32px;margin-top:calc(env(safe-area-inset-top) + 40px);animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
 #finish img{width:min(70vw,280px);margin-top:26px;animation:dance .45s ease-in-out infinite alternate;transform-origin:50% 90%;position:relative}
 .pill{position:relative;font-family:Unbounded,sans-serif;font-weight:900;font-size:22px;color:var(--ink);background:var(--cream);border:4px solid var(--ink);border-radius:40px;padding:15px 48px;box-shadow:0 7px 0 var(--acc2);margin-top:30px;cursor:pointer}
 .cf{position:absolute;top:0;width:11px;height:19px;border-radius:4px;border:2px solid var(--ink);animation:fall linear infinite}
@@ -71,7 +75,7 @@ img{-webkit-user-drag:none}
 <section id="brushing" class="screen">
  <div class="bg" id="bg2"></div>
  <div id="top"><div id="heroBox"><img id="hero" alt=""></div><div id="ring"></div></div>
- <div id="mouthBox"><img class="m" src="img/mouth.webp" alt=""></div>
+ <div id="mouthBox"><img class="m" src="img/mouth.webp" alt=""><div class="pill" id="go">Почати</div></div>
  <div id="dots"><i></i><i></i><i></i><i></i></div>
 </section>
 
@@ -113,9 +117,15 @@ function start(k){
  kind=k;const t=T[k];document.documentElement.style.setProperty('--acc',t.acc);document.documentElement.style.setProperty('--acc2',t.acc2);
  $('bg2').style.backgroundImage=$('bg3').style.backgroundImage=`url(img/bg-${k}.webp)`;
  $('hero').src=`img/${t.hero}.webp`;$('brush').src=`img/brush-${k}.webp`;
- document.querySelectorAll('.spark').forEach(e=>e.remove());
+ document.querySelectorAll('.sp').forEach(e=>e.remove());
  for(let i=0;i<4;i++){$('d'+i).style.opacity=1;$('t'+i).style.opacity=0;$('t'+i).classList.remove('act')}
- show('brushing');keepAwake();t0=performance.now();cur=-1;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+ cancelAnimationFrame(raf);cur=-1;
+ document.querySelectorAll('#dots i').forEach(d=>d.className='');
+ $('ring').innerHTML=ring(.001,`${Math.floor(ZONE_SEC*4/60)}:${String(Math.round(ZONE_SEC*4)%60).padStart(2,'0')}`);
+ $('brushing').classList.add('ready');show('brushing');
+}
+function go(){
+ $('brushing').classList.remove('ready');keepAwake();t0=performance.now();cur=-1;raf=requestAnimationFrame(tick);
 }
 let cur=-1,lastFoam=0;
 function setZone(i){
@@ -125,7 +135,7 @@ function setZone(i){
  document.querySelectorAll('#dots i').forEach((d,j)=>{d.className=j===i?'on':(j<i?'done':'')});
  const h=$('hero');h.classList.remove('jump');void h.offsetWidth;h.classList.add('jump');
 }
-function addSparks(z){const box=$('mouthBox');Z.zones[z].teeth.forEach((p,j)=>{if(j%2)return;box.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${p[0]/Z.w*100}%;top:${p[1]/Z.h*100}%;pointer-events:none">${SPARK(T[kind].spark)}</div>`)})}
+function addSparks(z){const box=$('mouthBox');Z.zones[z].teeth.forEach((p,j)=>{if(j%2)return;box.insertAdjacentHTML('beforeend',`<div class="sp" style="position:absolute;left:${p[0]/Z.w*100}%;top:${p[1]/Z.h*100}%;pointer-events:none">${SPARK(T[kind].spark)}</div>`)})}
 function tick(now){
  const el=(now-t0)/1000,total=ZONE_SEC*4;
  if(el>=total){finish();return}
@@ -162,6 +172,7 @@ function finish(){
 }
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>start(c.dataset.k));
 $('again').onclick=()=>show('start');
+$('go').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('brushing').classList.contains('on'))keepAwake()});
 window.__start=start;
 ['pirate-happy','princess-happy','brush-sea','brush-candy','bg-sea','bg-candy'].forEach(n=>{const i=new Image();i.src=`img/${n}.webp`});
