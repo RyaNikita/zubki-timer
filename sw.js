@@ -1,5 +1,5 @@
 // Офлайн-кеш. При изменении файлов увеличь VERSION.
-const VERSION = 'zubki-v1';
+const VERSION = 'zubki-v2';
 const FILES = [
   "fonts/fonts.css",
   "fonts/nunito-800-cyrillic-ext.woff2",
@@ -42,5 +42,11 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || e.request.url.endsWith('.mp4')) return;
+  if (e.request.mode === 'navigate') {
+    // свежая страница из сети, без сети — из кеша
+    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSION).then(k => k.put('./', c)); return r; })
+      .catch(() => caches.match('./')));
+    return;
+  }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
 });
