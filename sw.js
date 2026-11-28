@@ -1,5 +1,5 @@
 // Офлайн-кеш. При изменении файлов увеличь VERSION.
-const VERSION = 'zubki-v3';
+const VERSION = 'zubki-v4';
 const FILES = [
   "fonts/fonts.css",
   "fonts/nunito-800-cyrillic-ext.woff2",
