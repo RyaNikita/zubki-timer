@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Чистимо зубки</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Зубки">
+<meta name="theme-color" content="#1b1a22">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#1c1a24;--cream:#fbf1dc;--acc:#7fc1ea;--acc2:#5aa6dc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1b1a22;overflow:hidden;font-family:Nunito,sans-serif;color:var(--cream);overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none}
+#keep{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center}
+.screen.on{display:flex}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center bottom}
+.ttl{font-family:Unbounded,sans-serif;font-weight:900;text-align:center;line-height:1.12;position:relative;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+/* start */
+#start .ttl{font-size:25px;margin:max(52px,env(safe-area-inset-top)) 0 22px}
+.card{position:relative;width:min(86vw,340px);flex:1;max-height:300px;margin-bottom:22px;border-radius:34px;border:5px solid var(--ink);overflow:hidden;box-shadow:0 9px 0 #000;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:transform .15s}
+.card:active{transform:translateY(5px);box-shadow:0 4px 0 #000}
+.card .cbg{position:absolute;inset:0;background-size:cover}
+.card img{position:relative;height:78%;animation:bob 2.2s ease-in-out infinite}
+.nm{position:relative;font-family:Unbounded,sans-serif;font-weight:900;font-size:28px;color:var(--ink);background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:6px 16px}
+/* brushing */
+#top{position:relative;margin-top:max(30px,env(safe-area-inset-top));display:flex;align-items:center;gap:26px;height:132px}
+#heroBox{width:112px;height:124px;display:flex;align-items:flex-end;justify-content:center}
+#hero{height:118px;animation:wig 1.2s ease-in-out infinite;transform-origin:50% 90%}
+#hero.jump{animation:jump .65s ease}
+#mouthBox{position:relative;width:min(84vw,340px,calc((100dvh - 290px) * .708));margin-top:4px}
+#mouthBox img.m{width:100%;display:block}
+.layer{position:absolute;pointer-events:none}
+.dirty{transition:opacity 1.2s}
+.act{animation:glow 1s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--acc))}50%{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px var(--acc))}}
+#brush{position:absolute;left:0;top:0;width:50%;transform-origin:0 0;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.foam{position:absolute;border-radius:50%;background:#fff;border:2px solid var(--ink);animation:foam 1.1s ease-out forwards;pointer-events:none}
+@keyframes foam{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.2) translateY(-26px);opacity:0}}
+.spark{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;animation:tw 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{transform:scale(.4) rotate(0);opacity:.4}50%{transform:scale(1) rotate(20deg);opacity:1}}
+#dots{position:relative;display:flex;gap:10px;margin-top:14px}
+#dots i{width:14px;height:14px;border-radius:7px;border:3px solid var(--cream);transition:all .3s}
+#dots i.on{width:34px;background:var(--acc)}
+#dots i.done{background:var(--cream)}
+/* finish */
+#finish .ttl{font-size:32px;margin-top:max(70px,env(safe-area-inset-top));animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+#finish img{width:min(70vw,280px);margin-top:26px;animation:dance .45s ease-in-out infinite alternate;transform-origin:50% 90%;position:relative}
+.pill{position:relative;font-family:Unbounded,sans-serif;font-weight:900;font-size:22px;color:var(--ink);background:var(--cream);border:4px solid var(--ink);border-radius:40px;padding:15px 48px;box-shadow:0 7px 0 var(--acc2);margin-top:30px;cursor:pointer}
+.cf{position:absolute;top:0;width:11px;height:19px;border-radius:4px;border:2px solid var(--ink);animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wig{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-34px) scale(1.12)}100%{transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+@keyframes dance{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-18px)}}
+</style></head><body>
+
+<section id="start" class="screen on">
+ <div class="bg" style="background:#1b1a22"></div>
+ <div class="ttl">Хто чистить<br>зубки?</div>
+ <div class="card" data-k="sea"><div class="cbg" style="background-image:url(img/bg-sea.webp);background-position:center 100%"></div><img src="img/pirate.webp" alt=""><div class="nm">Даня</div></div>
+ <div class="card" data-k="candy"><div class="cbg" style="background-image:url(img/bg-candy.webp);background-position:center 100%"></div><div class="nm">Соня</div><img src="img/princess.webp" alt=""></div>
+</section>
+
+<section id="brushing" class="screen">
+ <div class="bg" id="bg2"></div>
+ <div id="top"><div id="heroBox"><img id="hero" alt=""></div><div id="ring"></div></div>
+ <div id="mouthBox"><img class="m" src="img/mouth.webp" alt=""></div>
+ <div id="dots"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section id="finish" class="screen">
+ <div class="bg" id="bg3"></div><div id="conf"></div>
+ <div class="ttl" id="fttl"></div>
+ <img id="fhero" alt="">
+ <div class="pill" id="again">Ще раз</div>
+</section>
+
+<video id="keep" src="img/keepawake.mp4" muted playsinline loop preload="auto"></video>
+<script>
+const P=new URLSearchParams(location.search), SPEED=+P.get('speed')||1;
+const ZONE_SEC=30/SPEED, ORDER=[0,1,2,3];
+const T={sea:{name:'Даня',voc:'Даню',hero:'pirate',acc:'#7fc1ea',acc2:'#5aa6dc',ring:'#7fc1ea',spark:'#a9d8f2',cf:['#d6eefa','#a9d8f2','#7fc1ea','#5aa6dc','#8fe0d4','#fbf1dc']},
+         candy:{name:'Соня',voc:'Соню',hero:'princess',acc:'#f2a6bd',acc2:'#d97a9c',ring:'#f2a6bd',spark:'#f8c6d3',cf:['#fde4ea','#f8c6d3','#f2a6bd','#e48fb0','#d3b4ec','#fbf1dc']}};
+let Z={"w": 1100, "h": 1553, "zones": [{"x": 100, "y": 225, "w": 449, "h": 490, "teeth": [[479, 323], [359, 344], [268, 384], [226, 465], [195, 532], [179, 595], [159, 664]]}, {"x": 551, "y": 225, "w": 450, "h": 490, "teeth": [[621, 323], [741, 344], [831, 384], [874, 465], [905, 532], [921, 595], [942, 664]]}, {"x": 552, "y": 909, "w": 445, "h": 446, "teeth": [[939, 959], [904, 1046], [869, 1126], [828, 1193], [766, 1251], [682, 1276], [595, 1286]]}, {"x": 105, "y": 910, "w": 445, "h": 444, "teeth": [[162, 959], [197, 1046], [232, 1127], [273, 1193], [335, 1251], [419, 1276], [506, 1287]]}]},kind='sea',t0=0,raf=0,wake=null;
+const $=id=>document.getElementById(id);
+buildLayers();
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function buildLayers(){
+ const box=$('mouthBox');
+ Z.zones.forEach((z,i)=>{
+  const st=`left:${z.x/Z.w*100}%;top:${z.y/Z.h*100}%;width:${z.w/Z.w*100}%`;
+  box.insertAdjacentHTML('beforeend',`<img class="layer teeth" id="t${i}" src="img/teeth-${i}.webp" style="${st};opacity:0"><img class="layer dirty" id="d${i}" src="img/dirty-${i}.webp" style="${st}">`);
+ });
+ box.insertAdjacentHTML('beforeend','<img id="brush" alt="">');
+}
+function ring(frac,label){const R=50,C=2*Math.PI*R,t=T[kind];return `<svg width="118" height="118" viewBox="0 0 130 130">
+ <circle cx="65" cy="65" r="61" fill="#1c1a24" stroke="#fbf1dc" stroke-width="3"/><circle cx="65" cy="65" r="${R}" stroke="#3a3646" stroke-width="15" fill="none"/>
+ <circle cx="65" cy="65" r="${R}" stroke="${t.ring}" stroke-width="15" fill="none" stroke-linecap="round" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 65 65)"/>
+ <text x="65" y="74" text-anchor="middle" font-size="25" font-weight="900" fill="#fbf1dc" font-family="Unbounded, sans-serif">${label}</text></svg>`}
+const SPARK=c=>`<svg class="spark" viewBox="-12 -12 24 24"><path d="M0 -12 C1.8 -3.5 3.5 -1.8 12 0 C3.5 1.8 1.8 3.5 0 12 C-1.8 3.5 -3.5 1.8 -12 0 C-3.5 -1.8 -1.8 -3.5 0 -12Z" fill="${c}" stroke="#1c1a24" stroke-width="1.5"/></svg>`;
+const keep=$('keep');
+async function keepAwake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){wake=null}
+ keep.play().catch(()=>{});}
+function releaseAwake(){if(wake){wake.release().catch(()=>{});wake=null}keep.pause()}
+function start(k){
+ kind=k;const t=T[k];document.documentElement.style.setProperty('--acc',t.acc);document.documentElement.style.setProperty('--acc2',t.acc2);
+ $('bg2').style.backgroundImage=$('bg3').style.backgroundImage=`url(img/bg-${k}.webp)`;
+ $('hero').src=`img/${t.hero}.webp`;$('brush').src=`img/brush-${k}.webp`;
+ document.querySelectorAll('.spark').forEach(e=>e.remove());
+ for(let i=0;i<4;i++){$('d'+i).style.opacity=1;$('t'+i).style.opacity=0;$('t'+i).classList.remove('act')}
+ show('brushing');keepAwake();t0=performance.now();cur=-1;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+let cur=-1,lastFoam=0;
+function setZone(i){
+ cur=i;const z=ORDER[i];
+ if(i>0){const p=ORDER[i-1];$('d'+p).style.opacity=0;$('t'+p).classList.remove('act');$('t'+p).style.opacity=0;addSparks(p)}
+ $('t'+z).style.opacity=1;$('t'+z).classList.add('act');
+ document.querySelectorAll('#dots i').forEach((d,j)=>{d.className=j===i?'on':(j<i?'done':'')});
+ const h=$('hero');h.classList.remove('jump');void h.offsetWidth;h.classList.add('jump');
+}
+function addSparks(z){const box=$('mouthBox');Z.zones[z].teeth.forEach((p,j)=>{if(j%2)return;box.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${p[0]/Z.w*100}%;top:${p[1]/Z.h*100}%;pointer-events:none">${SPARK(T[kind].spark)}</div>`)})}
+function tick(now){
+ const el=(now-t0)/1000,total=ZONE_SEC*4;
+ if(el>=total){finish();return}
+ const i=Math.floor(el/ZONE_SEC);if(i!==cur)setZone(i);
+ const left=Math.ceil(total-el),mm=Math.floor(left/60),ss=String(left%60).padStart(2,'0');
+ $('ring').innerHTML=ring(Math.max(.01,el/total),`${mm}:${ss}`);
+ moveBrush(ORDER[i],el,now);
+ raf=requestAnimationFrame(tick);
+}
+function moveBrush(z,el,now){
+ const box=$('mouthBox'),s=box.clientWidth/Z.w,teeth=Z.zones[z].teeth,n=teeth.length-1;
+ // travel back and forth along the zone (6 s per pass) + fast scrub
+ const ph=(el*SPEED/6)%2,u=(ph<1?ph:2-ph)*n,k=Math.min(n-1,Math.floor(u)),f=u-k;
+ const x=teeth[k][0]+(teeth[k+1][0]-teeth[k][0])*f,y=teeth[k][1]+(teeth[k+1][1]-teeth[k][1])*f;
+ const tx=teeth[k+1][0]-teeth[k][0],ty=teeth[k+1][1]-teeth[k][1],tl=Math.hypot(tx,ty)||1;
+ const sc=Math.sin(now/1000*2*Math.PI*3.2)*14;
+ const X=(x+tx/tl*sc)*s,Y=(y+ty/tl*sc)*s;
+ const L=z===0||z===3,U=z<2;
+ let ang=L?Math.PI+(U?-0.45:0.45):(U?0.45:-0.45);
+ const b=$('brush'),bw=b.clientWidth,bh=b.clientHeight;
+ const flip=Math.abs(ang)>Math.PI/2?-1:1;
+ // head centre in brush image ~ (9.5%, 45%)
+ const hx=bw*0.095,hy=bh*0.45;
+ b.style.transform=`translate(${X}px,${Y}px) rotate(${ang}rad) scaleY(${flip}) translate(${-hx}px,${-hy}px)`;
+ if(now-lastFoam>260){lastFoam=now;const r=6+Math.random()*7;const d=document.createElement('div');d.className='foam';
+  d.style.cssText=`left:${X+(Math.random()-.5)*44-r}px;top:${Y+(Math.random()-.5)*44-r}px;width:${2*r}px;height:${2*r}px`;box.appendChild(d);setTimeout(()=>d.remove(),1200)}
+}
+function finish(){
+ cancelAnimationFrame(raf);releaseAwake();
+ const t=T[kind];$('fttl').innerHTML=`Молодець,<br>${t.voc}!`;$('fhero').src=`img/${t.hero}-happy.webp`;
+ let c='';for(let i=0;i<40;i++)c+=`<div class="cf" style="left:${Math.random()*100}%;background:${t.cf[i%t.cf.length]};animation-delay:${-Math.random()*2.4}s;animation-duration:${2+Math.random()*1.4}s"></div>`;
+ $('conf').innerHTML=c;show('finish');
+ const tl=$('fttl');tl.style.animation='none';void tl.offsetWidth;tl.style.animation='';
+}
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>start(c.dataset.k));
+$('again').onclick=()=>show('start');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('brushing').classList.contains('on'))keepAwake()});
+window.__start=start;
+['pirate-happy','princess-happy','brush-sea','brush-candy','bg-sea','bg-candy'].forEach(n=>{const i=new Image();i.src=`img/${n}.webp`});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
